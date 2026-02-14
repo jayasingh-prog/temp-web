@@ -1,0 +1,172 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Animated gradient background */
+.app {
+  background: linear-gradient(-45deg, #74ebd5, #acb6e5, #667eea, #764ba2);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* Center whole app */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  transition: 0.3s ease;
+}
+
+/* Dark mode */
+.app.dark {
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+/* Card */
+.card {
+  width: 95%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.3s ease;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+}
+
+
+.app.dark .card {
+  background: rgba(30, 41, 59, 0.5);
+  color: white;
+}
+
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+/* Toggle button */
+.toggle {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  text-align: center;
+}
+
+.app.dark input {
+  background: #374151;
+  color: white;
+  border: 1px solid #555;
+}
+
+/* Selectors */
+.selectors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.app.dark select {
+  background: #374151;
+  color: white;
+  border: 1px solid #555;
+}
+
+/* Swap button */
+.swap {
+  padding: 10px 14px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  background: #6366f1;
+  color: white;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.swap:hover {
+  transform: rotate(360deg);
+}
+
+
+/* Result */
+.result h3 {
+  font-size: 24px;
+  margin-top: 10px;
+  animation: fadeIn 0.3s ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.result h3:hover {
+  transform: scale(1.05);
+}
+
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
